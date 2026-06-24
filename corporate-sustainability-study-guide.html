@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Sustainability — Visual Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EC;
+    --panel:#FFFFFF;
+    --ink:#1B2A28;
+    --ink-soft:#42514E;
+    --teal:#1F6F6B;
+    --teal-deep:#155350;
+    --teal-tint:#E5F0EE;
+    --amber:#D9920E;
+    --amber-tint:#FBEFD6;
+    --clay:#B8472A;
+    --clay-tint:#F6E2DA;
+    --violet:#5A4B8A;
+    --violet-tint:#EAE6F4;
+    --line:#E2DCCF;
+    --line-strong:#CFC7B5;
+    --shadow:0 1px 2px rgba(27,42,40,.04), 0 8px 26px rgba(27,42,40,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- progress bar ---------- */
+  .progress{position:fixed;top:0;left:0;height:4px;width:0%;
+    background:linear-gradient(90deg,var(--teal),var(--amber));z-index:200;transition:width .15s ease-out;}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  header.hero{padding:78px 0 54px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--teal-deep);
+    background:var(--teal-tint);padding:7px 15px;border-radius:999px;}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.02;letter-spacing:-.02em;
+    margin:22px 0 16px;max-width:14ch;}
+  h1 .lift{color:var(--teal);}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.32rem);color:var(--ink-soft);max-width:60ch;line-height:1.5;}
+  .source{margin-top:26px;font-size:14px;color:var(--ink-soft);border-left:3px solid var(--line-strong);padding-left:14px;}
+  .source b{color:var(--ink);font-weight:600;}
+
+  /* ---------- contents ---------- */
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:42px;}
+  .toc a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;
+    box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease;}
+  .toc a:hover{transform:translateY(-3px);border-color:var(--teal);}
+  .toc .num{font-family:'Bricolage Grotesque';font-weight:700;font-size:15px;color:var(--teal);}
+  .toc .lbl{font-weight:600;font-size:15px;line-height:1.25;}
+
+  /* ---------- sections ---------- */
+  section{padding:60px 0;border-top:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px;flex-wrap:wrap;}
+  .sec-num{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.05rem;
+    color:#fff;background:var(--teal);width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;flex:none;align-self:center;}
+  h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.015em;margin:0;line-height:1.08;}
+  .sec-intro{color:var(--ink-soft);max-width:65ch;margin:6px 0 30px;font-size:1.05rem;}
+
+  h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.28rem;
+    margin:34px 0 12px;letter-spacing:-.01em;}
+  p{margin:0 0 16px;}
+  strong{font-weight:600;}
+
+  /* ---------- plain-words callout ---------- */
+  .plain{background:var(--amber-tint);border-radius:14px;padding:16px 18px 16px 50px;position:relative;
+    margin:16px 0;font-size:.98rem;line-height:1.55;border:1px solid #EEDFC0;}
+  .plain::before{content:"";position:absolute;left:16px;top:17px;font-size:1.1rem;}
+  .plain b{display:block;font-family:'Bricolage Grotesque';font-weight:700;font-size:.78rem;
+    letter-spacing:.1em;text-transform:uppercase;color:#9A6B05;margin-bottom:3px;}
+
+  /* ---------- definition card ---------- */
+  .def{background:var(--teal-deep);color:#EAF3F1;border-radius:var(--radius);padding:26px 28px;
+    margin:20px 0;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .def::after{content:"“";position:absolute;right:18px;top:-26px;font-family:'Bricolage Grotesque';
+    font-size:8rem;color:rgba(255,255,255,.07);}
+  .def .tag{font-family:'Bricolage Grotesque';font-weight:700;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:#7FD0C9;margin-bottom:8px;}
+  .def .body{font-size:1.16rem;line-height:1.5;font-weight:500;position:relative;z-index:1;}
+
+  /* ---------- cards grid ---------- */
+  .cards{display:grid;gap:16px;margin:22px 0;}
+  .cards.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px;box-shadow:var(--shadow);}
+  .card .kicker{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';
+    font-weight:700;font-size:.95rem;color:var(--teal-deep);margin-bottom:8px;}
+  .card .kicker .badge{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:var(--teal-tint);color:var(--teal-deep);font-size:.85rem;font-weight:800;flex:none;}
+  .card h4{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.12rem;margin:0 0 8px;}
+  .card p{font-size:.96rem;color:var(--ink-soft);margin:0 0 10px;}
+  .card .fact{font-size:.86rem;background:var(--paper);border-radius:10px;padding:9px 12px;
+    border-left:3px solid var(--amber);color:var(--ink);}
+  .card .fact b{color:var(--clay);}
+
+  /* ---------- ESG color tabs ---------- */
+  .esg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:22px 0;}
+  .esg .col{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);}
+  .esg .col .h{font-family:'Bricolage Grotesque';font-weight:800;font-size:1rem;display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+  .esg .col .chip{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;flex:none;}
+  .esg ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--ink-soft);line-height:1.5;}
+  .esg ul li{margin-bottom:3px;}
+  .c-e{background:#2E8B6E;} .c-s{background:#C4732A;} .c-g{background:#4B6BB0;} .c-t{background:#7A4FA3;}
+
+  /* ---------- Carroll pyramid ---------- */
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:7px;margin:26px 0 8px;}
+  .ptier{color:#fff;border-radius:10px;padding:14px 18px;text-align:center;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:2px;}
+  .ptier .pt-t{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.02rem;}
+  .ptier .pt-d{font-size:.83rem;opacity:.92;}
+  .pt1{width:46%;background:var(--violet);} .pt2{width:62%;background:var(--clay);}
+  .pt3{width:80%;background:var(--amber);} .pt4{width:100%;background:var(--teal);}
+  .pyr-note{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- comparison table ---------- */
+  .tablewrap{overflow-x:auto;margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+  table{border-collapse:collapse;width:100%;min-width:560px;background:var(--panel);font-size:.93rem;}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{background:var(--ink);color:#fff;font-family:'Bricolage Grotesque';font-weight:700;font-size:.9rem;}
+  thead th:first-child{border-top-left-radius:var(--radius);}
+  thead th:last-child{border-top-right-radius:var(--radius);}
+  tbody tr:last-child td{border-bottom:none;}
+  td:first-child{font-weight:600;color:var(--teal-deep);}
+  .lvl{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:5px;}
+  .lvl.macro{background:var(--teal-tint);color:var(--teal-deep);}
+  .lvl.meso{background:var(--amber-tint);color:#9A6B05;}
+  .lvl.micro{background:var(--violet-tint);color:var(--violet);}
+
+  /* ---------- motivations quadrant ---------- */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0;}
+  .mot{border-radius:var(--radius);padding:22px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .mot .q{font-style:italic;font-size:1.05rem;font-weight:600;margin-bottom:6px;opacity:.95;}
+  .mot h4{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.18rem;margin:0 0 8px;}
+  .mot p{font-size:.92rem;margin:0;opacity:.96;line-height:1.5;}
+  .mot .pin{position:absolute;right:-8px;bottom:-14px;font-family:'Bricolage Grotesque';font-weight:800;
+    font-size:4.6rem;opacity:.13;}
+  .m-i{background:linear-gradient(135deg,#1F6F6B,#155350);}
+  .m-e{background:linear-gradient(135deg,#B8472A,#8E3620);}
+  .m-s{background:linear-gradient(135deg,#D9920E,#B5750A);}
+  .m-p{background:linear-gradient(135deg,#5A4B8A,#43386B);}
+
+  /* ---------- tensions scales ---------- */
+  .tension{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    margin:14px 0;box-shadow:var(--shadow);}
+  .tension .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .tension .side{flex:1;min-width:130px;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.02rem;text-align:center;
+    padding:9px 12px;border-radius:10px;}
+  .tension .left{background:var(--teal-tint);color:var(--teal-deep);}
+  .tension .right{background:var(--clay-tint);color:var(--clay);}
+  .tension .vs{font-family:'Bricolage Grotesque';font-weight:800;color:var(--ink-soft);font-size:.9rem;flex:none;}
+  .tension .explain{margin-top:11px;font-size:.94rem;color:var(--ink-soft);}
+  .tension .ex{margin-top:8px;font-size:.86rem;background:var(--paper);border-radius:9px;padding:8px 12px;border-left:3px solid var(--amber);}
+
+  /* ---------- change-agent special ---------- */
+  .invert{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:24px 0;}
+  .invert .box{border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+  .invert .prob{background:var(--clay-tint);border:1px solid #ECC9BD;}
+  .invert .sol{background:var(--teal-tint);border:1px solid #C6E0DC;}
+  .invert .box h4{font-family:'Bricolage Grotesque';font-weight:800;font-size:.95rem;margin:0 0 8px;}
+  .invert .prob h4{color:var(--clay);} .invert .sol h4{color:var(--teal-deep);}
+  .invert .box ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.5;}
+  .invert .arrow{font-size:1.8rem;color:var(--amber);font-weight:800;text-align:center;}
+
+  .mech{counter-reset:m;display:grid;gap:14px;margin:24px 0;}
+  .mech .step{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;box-shadow:var(--shadow);}
+  .mech .step::before{counter-increment:m;content:counter(m);font-family:'Bricolage Grotesque';font-weight:800;
+    font-size:1.3rem;color:#fff;background:var(--teal);width:40px;height:40px;border-radius:11px;
+    display:grid;place-items:center;flex:none;}
+  .mech .step h4{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.08rem;margin:0 0 5px;}
+  .mech .step p{font-size:.94rem;color:var(--ink-soft);margin:0;}
+
+  .verdict{background:var(--ink);color:#EAF1EF;border-radius:var(--radius);padding:28px 30px;margin:28px 0 6px;box-shadow:var(--shadow);}
+  .verdict .tag{font-family:'Bricolage Grotesque';font-weight:700;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+  .verdict p{font-size:1.12rem;line-height:1.55;margin:0;}
+  .verdict .big{font-family:'Bricolage Grotesque';font-weight:800;color:#7FD0C9;}
+
+  /* ---------- recap ---------- */
+  .recap{background:var(--teal-tint);border-radius:var(--radius);padding:26px 28px;margin-top:14px;border:1px solid #C6E0DC;}
+  .recap h3{margin-top:0;color:var(--teal-deep);}
+  .recap ol{margin:0;padding-left:20px;}
+  .recap li{margin-bottom:9px;font-size:.98rem;}
+  .recap li b{color:var(--teal-deep);}
+
+  footer{padding:46px 0 70px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.85rem;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+  @media(max-width:680px){
+    .quad{grid-template-columns:1fr;}
+    .invert{grid-template-columns:1fr;}
+    .invert .arrow{transform:rotate(90deg);}
+    body{font-size:16px;}
+  }
+  a.toplink{color:var(--teal);text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="eyebrow"><span class="dot"></span>Chapter 1 · Visual Study Guide</span>
+    <h1>Corporate Sustainability — <span class="lift">what it is and why it matters</span></h1>
+    <p class="lede">A plain-language walk through the opening chapter: the trends that put sustainability on the agenda, the words you actually need to know, why firms get involved, the tensions baked in — and the big question of whether multinationals can be forces for good.</p>
+    <p class="source"><b>Based on:</b> Rasche, Morsing, Moon &amp; Kourula (2023), <i>Corporate Sustainability: Managing Responsible Business in a Globalised World</i> (2nd ed.), Cambridge University Press, Ch. 1.</p>
+
+    <nav class="toc reveal">
+      <a href="#trends"><span class="num">01</span><span class="lbl">Background trends</span></a>
+      <a href="#concepts"><span class="num">02</span><span class="lbl">Key concepts defined</span></a>
+      <a href="#frameworks"><span class="num">03</span><span class="lbl">Organising the issues</span></a>
+      <a href="#motivations"><span class="num">04</span><span class="lbl">Why firms engage</span></a>
+      <a href="#tensions"><span class="num">05</span><span class="lbl">Key tensions</span></a>
+      <a href="#mnc"><span class="num">06</span><span class="lbl">MNCs as change agents</span></a>
+    </nav>
+  </header>
+
+  <!-- ================= 1. TRENDS ================= -->
+  <section id="trends">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>Background trends: a changing context</h2></div>
+    <p class="sec-intro reveal">The relationship between <strong>business, nature and society</strong> has shifted. Four developments explain why sustainability suddenly became unavoidable for companies. Together they show corporate action on sustainability is both <strong>needed</strong> and <strong>possible</strong>.</p>
+
+    <div class="cards two reveal">
+      <div class="card">
+        <span class="kicker"><span class="badge">1</span>ESG challenges intensifying</span>
+        <h4>Environmental, Social &amp; Governance problems are getting more serious</h4>
+        <p>Firms both cause and are affected by these challenges. <strong>E</strong> = climate, water, pollution. <strong>S</strong> = human &amp; labour rights. <strong>G</strong> = corporate governance, corruption, lobbying.</p>
+        <div class="fact"><b>9 "Planetary Boundaries"</b> were defined in 2009 — and <b>4 are already crossed</b> (climate, biodiversity, nitrogen/phosphorus cycles, land-use). Earth has left its "safe operating space."</div>
+      </div>
+      <div class="card">
+        <span class="kicker"><span class="badge">2</span>Rising scale &amp; scope of firms</span>
+        <h4>Corporations got bigger, more reach — and more political</h4>
+        <p>Because they're so large, firms are key <em>causes</em> of problems — but that same size means they can help <em>solve</em> them. Some now run prisons, security, even aspects of war.</p>
+        <div class="fact">In global fishing, just <b>13 firms</b> control <b>11–16%</b> of the marine catch. Such dominant players are called <b>"keystone actors."</b></div>
+      </div>
+      <div class="card">
+        <span class="kicker"><span class="badge">3</span>Digitalisation &amp; datafication</span>
+        <h4>Life is being turned into data — with new powers and risks</h4>
+        <p>"Datafy" = turn something into numbers a computer can analyse (Facebook datafies friendship via "likes"). This boosts transparency <em>and</em> concentrates power in a few tech giants.</p>
+        <div class="fact">The internet uses about <b>10%</b> of world electricity; Bitcoin mining uses <b>0.5%</b> — more than all of Finland.</div>
+      </div>
+      <div class="card">
+        <span class="kicker"><span class="badge">4</span>Globalisation &amp; weak global governance</span>
+        <h4>Firms cross borders faster than rules can follow</h4>
+        <p>Companies operate worldwide, but regulation is mostly national. This gap is the <strong>"regulatory vacuum"</strong> (Scherer &amp; Palazzo). Firms can even relocate to dodge strict rules.</p>
+        <div class="fact">Some laws stretch across borders (<b>extraterritorial jurisdiction</b>), e.g. the US can sue firms for foreign bribery — but the vacuum is far from closed.</div>
+      </div>
+    </div>
+
+    <div class="plain reveal"><b>In plain words</b>
+      The world changed in four ways: problems got bigger, companies got bigger, everything became data, and business went global while the rulebook stayed local. That mix is exactly why "should companies care about sustainability?" became a serious question.</div>
+  </section>
+
+  <!-- ================= 2. CONCEPTS ================= -->
+  <section id="concepts">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>The key concepts, defined</h2></div>
+    <p class="sec-intro reveal">Three terms get mixed up constantly. The chapter separates them by the <strong>level</strong> they work at: the whole system, the company, or the individual decision.</p>
+
+    <div class="def reveal">
+      <div class="tag">Foundation idea · Sustainable Development (Brundtland, 1987)</div>
+      <div class="body">Meeting <strong>the needs of the present without compromising the ability of future generations to meet their own needs.</strong></div>
+    </div>
+
+    <h3 class="reveal">Corporate sustainability</h3>
+    <div class="def reveal">
+      <div class="tag">Definition</div>
+      <div class="body">Managing and <strong>balancing</strong> a firm's embeddedness in interrelated <strong>ecological, social and economic systems</strong>, so positive impact is created as long-term ecological balance, societal welfare and stakeholder value.</div>
+    </div>
+    <div class="plain reveal"><b>In plain words</b>
+      The company is one part of bigger systems (planet, society, economy). Sustainability = steering the firm so it adds value to <em>all three</em> over the long run, not just profit this quarter.</div>
+
+    <h3 class="reveal">Corporate Social Responsibility (CSR)</h3>
+    <div class="def reveal">
+      <div class="tag">Definition</div>
+      <div class="body">Integrating an enterprise's <strong>social, environmental, ethical and philanthropic responsibilities</strong> into its operations, processes and core business strategy, with stakeholders, in a context-specific way.</div>
+    </div>
+    <div class="plain reveal"><b>In plain words</b>
+      CSR is more "inside the company": how a firm <em>manages</em> its responsibilities day to day. It's <strong>not just charity</strong> — it should sit at the core of how the business actually runs. (Corporate sustainability zooms out to the whole system; CSR zooms in on the firm.)</div>
+
+    <h3 class="reveal">Business ethics</h3>
+    <div class="def reveal">
+      <div class="tag">Definition (Crane et al., 2019)</div>
+      <div class="body">The study of business situations, activities and decisions where issues of <strong>right and wrong</strong> are addressed.</div>
+    </div>
+    <div class="plain reveal"><b>In plain words</b>
+      The most personal level: how should a manager act when facing a moral choice? Ethics looks especially at the grey areas the <em>law doesn't cover</em> (loopholes, dilemmas, whistleblowing).</div>
+
+    <h3 class="reveal">How the three relate — by level of analysis</h3>
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Concept</th><th>Level &amp; focus</th><th>Built on</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Corporate sustainability</td>
+            <td><span class="lvl macro">MACRO</span><br>Firm inside larger social, environmental &amp; economic systems. Balances interests, avoids trade-offs.</td>
+            <td>Sustainability &amp; complexity science, political science, economics</td>
+          </tr>
+          <tr>
+            <td>CSR</td>
+            <td><span class="lvl meso">MESO</span><br>Processes <em>within</em> the firm to meet its responsibilities.</td>
+            <td>Management &amp; leadership thinking</td>
+          </tr>
+          <tr>
+            <td>Business ethics</td>
+            <td><span class="lvl micro">MICRO</span><br>Doing what is morally right in a specific business situation.</td>
+            <td>Moral philosophy, psychology, leadership</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="reveal">Carroll's pyramid — what are firms responsible <em>for</em>?</h3>
+    <p class="reveal">A classic way to answer "responsible for what?" Read it bottom-up: each level rests on the one below.</p>
+    <div class="pyramid reveal">
+      <div class="ptier pt1"><span class="pt-t">Philanthropic</span><span class="pt-d">Be a good corporate citizen — <em>desired, not expected</em></span></div>
+      <div class="ptier pt2"><span class="pt-t">Ethical</span><span class="pt-d">Do what's right, just &amp; fair</span></div>
+      <div class="ptier pt3"><span class="pt-t">Legal</span><span class="pt-d">Obey the law</span></div>
+      <div class="ptier pt4"><span class="pt-t">Economic</span><span class="pt-d">Be profitable long-term — the foundation for everything else</span></div>
+    </div>
+    <p class="pyr-note reveal">Adapted from Carroll (1991). Without profit, a firm can't address the higher levels — but profit alone isn't enough.</p>
+
+    <div class="plain reveal"><b>Two things people get wrong</b>
+      (1) Sustainability and CSR are <strong>not purely voluntary</strong> — in many sectors/countries they're effectively required. (2) Despite the word "social," CSR also covers the <strong>environment</strong> and economy — all three pillars.</div>
+
+    <h3 class="reveal">Two related concepts worth knowing</h3>
+    <div class="cards two reveal">
+      <div class="card">
+        <h4>Corporate accountability</h4>
+        <p>Being <strong>answerable</strong> — explaining and justifying what you did or didn't do. Seen as <em>stronger</em> than CSR: responsibility is internal, accountability means actually reporting to stakeholders (e.g. through sustainability reports).</p>
+      </div>
+      <div class="card">
+        <h4>Corporate citizenship</h4>
+        <p>A <strong>political</strong> view of CSR. In its <em>extended</em> form, firms start protecting citizens' rights when governments won't or can't — making companies political actors. (Key for Section 6.)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. FRAMEWORKS ================= -->
+  <section id="frameworks">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Organising the issues: ESG(T) &amp; the SDGs</h2></div>
+    <p class="sec-intro reveal">Sustainability has <em>many</em> dimensions. Two frameworks help firms decide which issues to tackle.</p>
+
+    <h3 class="reveal">Framework A — ESG (and now "T" for Technology)</h3>
+    <p class="reveal">A common (if unofficial) way to sort issues. The "T" extension (ESGT) captures tech issues that don't fit neatly into E, S or G — like cybersecurity.</p>
+    <div class="esg reveal">
+      <div class="col"><div class="h"><span class="chip c-e">E</span>Environmental</div><ul><li>Carbon emissions</li><li>Waste &amp; recycling</li><li>Water management</li><li>Biodiversity, land use</li><li>Deforestation</li></ul></div>
+      <div class="col"><div class="h"><span class="chip c-s">S</span>Social</div><ul><li>Health &amp; safety</li><li>Diversity &amp; inclusion</li><li>Employee pay</li><li>Community relations</li><li>Training &amp; education</li></ul></div>
+      <div class="col"><div class="h"><span class="chip c-g">G</span>Governance</div><ul><li>Corruption</li><li>Executive pay</li><li>Board diversity</li><li>Lobbying</li><li>Voting procedures</li></ul></div>
+      <div class="col"><div class="h"><span class="chip c-t">T</span>Technology</div><ul><li>Cybersecurity</li><li>Data mining</li><li>Surveillance</li><li>Fake news</li><li>Bioengineering</li></ul></div>
+    </div>
+    <div class="plain reveal"><b>Watch out</b>
+      There's no fixed list. Firms run a <strong>materiality analysis</strong> to filter the huge universe of issues down to the ones that truly matter for <em>their</em> context.</div>
+
+    <h3 class="reveal">Framework B — the UN Sustainable Development Goals (SDGs)</h3>
+    <p class="reveal">Launched in <strong>2015</strong>, the SDGs are the UN's agenda to <strong>2030</strong>: <strong>17 goals</strong> with <strong>169 targets</strong> (successors to the Millennium Development Goals). They target governments, but many firms adopt them as a yardstick.</p>
+    <div class="plain reveal"><b>The key insight</b>
+      The SDGs are a <strong>system</strong> — goals interact. Some <em>conflict</em> (economic growth can undermine ecological goals); others are <em>synergistic</em> (cutting deforestation, SDG 15, helps climate, SDG 13). Firms use "SDG screening" to map their positive and negative impacts.</div>
+  </section>
+
+  <!-- ================= 4. MOTIVATIONS ================= -->
+  <section id="motivations">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Why do firms engage? Four motivations</h2></div>
+    <p class="sec-intro reveal">There is rarely <em>one</em> reason. These four overlap in practice — a firm usually has several at once.</p>
+
+    <div class="quad reveal">
+      <div class="mot m-i">
+        <div class="q">"It pays to be sustainable"</div>
+        <h4>Instrumental</h4>
+        <p>The <strong>business case</strong>. Sustainability as a tool for competitive advantage via revenue growth, productivity gains and risk reduction. A meta-study of 2,000+ studies found ~<strong>90% show a non-negative link</strong> to financial performance.</p>
+        <span class="pin">€</span>
+      </div>
+      <div class="mot m-e">
+        <div class="q">"It's the right thing to do"</div>
+        <h4>Ethical</h4>
+        <p>The <strong>moral case</strong>. Doing good <em>even when it doesn't pay</em>. Common in SMEs led by an owner-manager with strong personal values. Rooted in normative ethics (Kantian rights, Aristotelian "common good").</p>
+        <span class="pin">♥</span>
+      </div>
+      <div class="mot m-s">
+        <div class="q">"Others ask us to do it"</div>
+        <h4>Stakeholder</h4>
+        <p>Pressure and imitation. Firms copy competitors (mimetic behaviour) and respond to NGOs, investors, media. The goal: keep a <strong>"licence to operate"</strong> — being seen as a legitimate part of society.</p>
+        <span class="pin">↻</span>
+      </div>
+      <div class="mot m-p">
+        <div class="q">"There's a public duty for us"</div>
+        <h4>Political</h4>
+        <p><strong>Political CSR</strong>: firms provide <em>public goods</em> when governments can't or won't (e.g. enforcing labour rights via supply-chain audits). Also aligning with government mandates and incentives.</p>
+        <span class="pin">§</span>
+      </div>
+    </div>
+
+    <h3 class="reveal">How sustainability creates firm value (the instrumental case, unpacked)</h3>
+    <div class="cards reveal" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <div class="card"><span class="kicker"><span class="badge">↑</span>Revenue growth</span><p>New markets &amp; customers, plus innovative products with social/environmental features (e.g. Fairtrade coffee) that justify a price premium.</p></div>
+      <div class="card"><span class="kicker"><span class="badge">⚙</span>Productivity</span><p>Cost savings from efficiency (less waste, better resource use) and from attracting &amp; retaining motivated talent.</p></div>
+      <div class="card"><span class="kicker"><span class="badge">🛡</span>Risk minimisation</span><p>Lower regulatory, supply-chain and reputational risk — keeping operations running and investors confident.</p></div>
+    </div>
+    <div class="plain reveal"><b>Remember</b>
+      These four motivations are <strong>not mutually exclusive</strong>. A firm filling a governance gap (political) will still check what it does to the bottom line (instrumental).</div>
+  </section>
+
+  <!-- ================= 5. TENSIONS ================= -->
+  <section id="tensions">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Five key tensions</h2></div>
+    <p class="sec-intro reveal">These aren't always pure contradictions — but they create discomfort and hard choices. The ideal is a "win-win," but those don't always exist.</p>
+
+    <div class="reveal">
+      <div class="tension">
+        <div class="row"><span class="side left">Shareholder</span><span class="vs">VS</span><span class="side right">Stakeholder</span></div>
+        <div class="explain">Serve owners and profit only — or also serve broader social &amp; environmental interests? Often reframed as <strong>short-term vs long-term</strong>.</div>
+      </div>
+      <div class="tension">
+        <div class="row"><span class="side left">Economic</span><span class="vs">VS</span><span class="side right">Social / Environmental</span></div>
+        <div class="explain">Growth doesn't always align with social welfare or the planet.</div>
+        <div class="ex"><b>Example:</b> To optimise a car economically you'd use fewer/cheaper parts — but durability (an environmental goal) might demand more expensive ones.</div>
+      </div>
+      <div class="tension">
+        <div class="row"><span class="side left">Internalisation</span><span class="vs">VS</span><span class="side right">Externalities</span></div>
+        <div class="explain">An <strong>externality</strong> is a cost a firm creates but society pays for (e.g. pollution). Firms are increasingly pushed to <strong>internalise</strong> these — pay for emissions, fair wages, real supply-chain conditions.</div>
+      </div>
+      <div class="tension">
+        <div class="row"><span class="side left">Mandatory</span><span class="vs">VS</span><span class="side right">Voluntary</span></div>
+        <div class="explain">Sustainability is partly law, partly choice. Regulators face a dilemma: laws reach more firms, but can crush the flexibility and innovation that voluntary action allows.</div>
+      </div>
+      <div class="tension">
+        <div class="row"><span class="side left">Global</span><span class="vs">VS</span><span class="side right">Local</span></div>
+        <div class="explain">MNCs want one universal policy everywhere, but real problems are local and context-specific — so they must balance global standards with local implementation.</div>
+      </div>
+    </div>
+
+    <div class="plain reveal"><b>The honest takeaway</b>
+      There's <strong>no silver bullet</strong> for these tensions. The first real step is simply recognising them. Whenever you spot one, ask: <em>what would I do about it?</em></div>
+  </section>
+
+  <!-- ================= 6. MNCs AS CHANGE AGENTS ================= -->
+  <section id="mnc">
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2>Reflection: multinationals as change agents</h2></div>
+    <p class="sec-intro reveal">This is the chapter's big "so what." A <strong>change agent</strong> is an actor whose deliberate action shifts a whole system — not just playing by the rules, but changing the rules and the behaviour of others.</p>
+
+    <h3 class="reveal">The core paradox: the problem features ARE the solution features</h3>
+    <div class="invert reveal">
+      <div class="box prob">
+        <h4>What makes MNCs part of the PROBLEM</h4>
+        <ul><li>Huge size &amp; market dominance</li><li>Mobility across borders (race to the bottom)</li><li>Concentrated power</li></ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box sol">
+        <h4>...is what lets them be part of the SOLUTION</h4>
+        <ul><li>Dominance = leverage to move a whole sector</li><li>The regulatory vacuum = space to step in</li><li>Reach = ability to spread new standards</li></ul>
+      </div>
+    </div>
+    <div class="plain reveal"><b>Why this matters</b>
+      Concentration is usually a <em>danger</em>. Here it flips into <em>leverage</em>: shift a handful of dominant firms and you move an entire industry — something no single government or shopper could do.</div>
+
+    <h3 class="reveal">Three mechanisms — <em>how</em> MNCs actually change things</h3>
+    <div class="mech reveal">
+      <div class="step"><div><h4>Leverage through dominance ("keystone actors")</h4><p>A few firms control a huge share of production, link ecosystems through subsidiaries, and shape global governance. Change a handful → ripple across the sector (the 13-firm fishing example).</p></div></div>
+      <div class="step"><div><h4>Filling governance voids ("political CSR")</h4><p>Where states are unwilling or unable to protect rights, firms step in — e.g. enforcing labour rights through supply-chain audits. This makes them <strong>political actors</strong>.</p></div></div>
+      <div class="step"><div><h4>Diffusion through imitation</h4><p>A first-mover changes, then competitors copy. Novo Nordisk wrote the triple-bottom-line into its bylaws (2004); Shell's 1997 sustainability report was followed across the extractive industry.</p></div></div>
+    </div>
+
+    <h3 class="reveal">The crucial caveat — "change agent" ≠ "good"</h3>
+    <p class="reveal">Being a change agent just means you <em>change things</em> — not necessarily for the better. The same power cuts both ways:</p>
+    <div class="cards two reveal">
+      <div class="card">
+        <h4>Change can be harmful</h4>
+        <p>Google censored its Chinese search engine (2006); Yahoo disclosed dissidents' details, who were later jailed. Direction of change is not guaranteed to be benign.</p>
+      </div>
+      <div class="card">
+        <h4>The same firm can be agent <em>and</em> obstacle</h4>
+        <p>BP &amp; Shell built sustainability policies while lobbying <em>against</em> climate rules through the Global Climate Coalition. Firms that do more good often also do more harm (Kotchen &amp; Moon).</p>
+      </div>
+    </div>
+
+    <div class="plain reveal" style="background:var(--clay-tint);border-color:#ECC9BD;"><b style="color:var(--clay);">The democratic worry</b>
+      When firms exercise public power, they have <strong>no democratic mandate and no electoral accountability</strong>. A company "filling a void" may also entrench the weak-state conditions that created the void — substituting its own values for collectively-decided ones.</div>
+
+    <div class="verdict reveal">
+      <div class="tag">The chapter's implied thesis</div>
+      <p>Multinationals are <span class="big">necessary but insufficient</span> change agents. <strong>Necessary</strong>, because of keystone leverage and the regulatory vacuum — no realistic response can route around them. <strong>Insufficient and even risky</strong>, because their power is unaccountable, reversible, and often contradicted by their own lobbying. The honest position isn't optimism or cynicism — it's a demand for <strong>accountability and binding rules</strong> that make corporate power <em>answerable</em>, not just powerful.</p>
+    </div>
+  </section>
+
+  <!-- ================= RECAP ================= -->
+  <section>
+    <div class="sec-head reveal"><span class="sec-num">★</span><h2>One-screen recap</h2></div>
+    <div class="recap reveal">
+      <h3>If you remember six things</h3>
+      <ol>
+        <li><b>Four trends</b> reshaped the context: bigger problems, bigger firms, datafication, and globalisation outpacing regulation.</li>
+        <li><b>Three concepts, three levels:</b> sustainability (macro/systems), CSR (meso/the firm), business ethics (micro/the decision).</li>
+        <li><b>Carroll's pyramid:</b> economic → legal → ethical → philanthropic. None of it is purely voluntary.</li>
+        <li><b>Two frameworks</b> sort the issues: ESG(T) and the 17 SDGs (a system of conflicting &amp; synergistic goals).</li>
+        <li><b>Four motivations</b> overlap: instrumental, ethical, stakeholder, political.</li>
+        <li><b>Five tensions</b> stay unresolved — and <b>MNCs are necessary-but-insufficient change agents</b> who need accountability to match their power.</li>
+      </ol>
+    </div>
+    <p style="margin-top:24px;"><a href="#trends" class="toplink">↑ Back to the top</a></p>
+  </section>
+
+  <footer>
+    Study guide generated for personal learning use. Content paraphrased and summarised from Rasche, Morsing, Moon &amp; Kourula (2023), <i>Corporate Sustainability</i>, Ch. 1 (Cambridge University Press). Always check against the original chapter for exam prep.
+  </footer>
+</div>
+
+<script>
+  // progress bar
+  const bar=document.getElementById('bar');
+  const onScroll=()=>{const h=document.documentElement;const sc=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(sc*100)+'%';};
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
